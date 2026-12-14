@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Hipelem - Blockchain Movie Registry</title>
+    <!-- CDN Ethers.js v6 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; background: #f4f4f9; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        button { padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+    <h1>Dashboard Hipelem (Movie Registry)</h1>
+    
+    <div class="card">
+        <h3>Informasi Kontrak</h3>
+        <p>Total Film Terdaftar: <span id="txtTotalFilm">Memuat...</span></p>
+        <button id="btnRefresh">Refresh Data</button>
+        <p id="elStatus" class="error"></p>
+    
+        <div style="margin-top: 10px;">
+  <button
+    id="connectMetaMaskBtn"
+    type="button"
+    style="background-color: #f6851b; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; font-weight: 600;"
+  >
+    Hubungkan ke MetaMask
+  </button>
+
+  <div style="margin-top: 8px; font-size: 0.95rem;">
+    alamat dompet : <span id="walletAddress">-</span>
+  </div>
+  <div style="margin-top: 4px; font-size: 0.95rem;">
+    saldo : <span id="walletBalance">-</span>
+  </div>
+</div>
+    
+    </div>
+
+
+    <div class="card">
+        <h3>Daftar Semua Film</h3>
+        <div id="daftarFilmContainer">Memuat daftar film dari blockchain...</div>
+    </div>
+
+
+    <!-- Panggil file app.js -->
+    <script src="app.js"></script>
+</body>
+</html>
